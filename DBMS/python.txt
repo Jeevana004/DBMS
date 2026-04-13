@@ -1,0 +1,119 @@
+print("hello world")
+hello world
+print("good morning","jeevana")
+good morning jeevana
+x=5
+y=6.7
+z='mca'
+a=[4,'java']
+b=(6,7,'year')
+c={3:'pen'}
+d={6,9,11,,"pen"}
+SyntaxError: invalid syntax
+d={6,9,11,"pen"}
+e='python'
+f='y'
+type(x)
+<class 'int'>
+type(y)
+<class 'float'>
+e="python"
+type(z)
+<class 'str'>
+type(e)
+<class 'str'>
+type(f)
+<class 'str'>
+type(a)
+<class 'list'>
+type(b)
+<class 'tuple'>
+type(c)
+<class 'dict'>
+type(d)
+<class 'set'>
+c
+{3: 'pen'}
+c.keys()
+dict_keys([3])
+c.values()
+dict_values(['pen'])
+c.items()
+dict_items([(3, 'pen')])
+type(d)
+<class 'set'>
+b=(6,7,'year')
+type(b)
+<class 'tuple'>
+b1=(6)
+type(b1)
+<class 'int'>
+b2=("java")
+type(b2)
+<class 'str'>
+b3("java",)
+Traceback (most recent call last):
+  File "<pyshell#33>", line 1, in <module>
+    b3("java",)
+NameError: name 'b3' is not defined. Did you mean: 'b'?
+b3=("java",)
+type(b3)
+<class 'tuple'>
+b4=(6,)
+type(b4)
+<class 'tuple'>
+b5=9,'java'
+type(b5)
+<class 'tuple'>
+z1=complex(5,8)
+z1.real
+5.0
+z1.img
+Traceback (most recent call last):
+  File "<pyshell#42>", line 1, in <module>
+    z1.img
+AttributeError: 'complex' object has no attribute 'img'. Did you mean: 'imag'?
+z1.imag
+8.0
+e.upper()
+'PYTHON'
+e.lower()
+'python'
+a=input()
+78
+b=input()
+java
+c=input("enter a no:")
+enter a no:77
+n1=20
+n2=6
+n1+n2
+26
+#20+6=26
+print(n1,"+",n2,"=",n1+n2)
+20 + 6 = 26
+print(n1,"+",n2,"=",n1+n2,sep="")
+20+6=26
+
+
+
+n1
+20
+n2
+6
+n1-n2
+14
+n1/n2
+3.3333333333333335
+20/3
+6.666666666666667
+n1%n2
+2
+n1*n2
+120
+n1//n2
+3
+2**0.5
+1.4142135623730951
+2**(1/2)
+1.4142135623730951

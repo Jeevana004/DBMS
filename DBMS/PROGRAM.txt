@@ -1,0 +1,120 @@
+create or replace procedure check_perfect_number2511(
+   p_num in number)
+is
+   v_sum number:=0;
+begin
+   for i in 1---p_num/2 loop
+   if mod(p_num,i)=0 then
+   v_sum:=v_sum+i;
+end if;
+end loop;
+if v_sum=p.num then
+ DBMS_OUTPUT.PUT_LINE(P.num||'is perfect number');
+else
+ DBMS_OUTPUT.PUT_LINE(p_num||'is not a perfect number');
+end if;
+end;
+/
+begin
+check_perfect_number2511(6);
+check_perfect_number2511(10);
+end;
+/
+
+
+
+removing str........
+
+
+create or replace procedure remove_vowels2511(p_input in varchar2)
+IS
+ v_result varchar2(100):=1;
+ v_char char(1);
+Begin
+  for i in 1..length(p_input)loop
+v_char:=substr(p_input,i,1);
+If upper(v_char)not in('A','E','I','O','U')then
+ v_result:=v_result||v_char;
+end if;
+end loop;
+dbms_output.put_line('original string:'||p_input);
+dbms_output.put_line('after removing vowels:'||v_result);
+end;
+/
+begin
+ remove_vowels2511('hello')
+ remove_vowels2511('beautifulday');
+end;
+
+create table employee2511(
+eno number(4),
+ename varchar2(15),
+basic number(8),
+HRA number(6,2),
+DA number(6,2),
+IT number(6,2),
+Gsal number(1,2),
+Netsal number(8,2));
+
+insert into employee2511(eno,ename,basic)values(101''arjun',2000);
+insert into employee2511(eno,ename,basic)values(102''ramu',4500);
+insert into employee2511(eno,ename,basic)values(103''ira',3500);
+
+update employee2511 set netsal=1700 where eno=101;
+update employee2511 set netsal=5300 where eno=102;
+update employee2511 set netsal=3785 where eno=103;
+
+create table student11(
+  sid number primary key,
+   name varchar2(20),
+   department varchar2(10),
+   marks number
+);
+
+insert into student11 values(1,'ravi','mca',85);
+insert into student11 values(2,'sita','mca',78);
+insert into student11 values(3,'anu','mca',92);
+insert into student11 values(4,'kiran','mca',70);
+
+
+create view student_view11 as select sid,name,marks from student11;
+
+create index idx_marks on student11(marks);
+
+
+...................JOINS................
+CREATE TABLE CUST2511(
+CID NUMBER,
+CNAME VARCHAR2(10),
+ADDRESS VARCHAR2(10));
+
+
+CREATE TABLE ORDER2511(
+ORDERID NUMBER,
+DELIVERY DATE
+CUSTID NUMBER);
+
+
+create or replace procedure check_perfect_number2511(
+p_num in number)
+is
+v_sum number:=0;
+begin
+ for i in 1--p-num/2 loop
+if mod(p_num,i)=0 then
+v_sum:=v_sum+i;
+end if;
+end loop;
+if v_sum=p.num then
+dbms_output.put_line(p.num||'is not a perfect number');
+else
+ dbms_out.put_line(p_num||'is not a perfect number');
+end if;
+end;
+/
+
+
+
+
+
+

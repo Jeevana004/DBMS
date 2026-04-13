@@ -1,0 +1,193 @@
+
+SQL> select * from student2511;
+
+    ROLLNO NAME                 COURSE  LOCATION
+---------- -------------------- ------- --------------------
+         1 vennela              mca     plmr
+         2 Mithra               mca     plmr
+         3 Chinmayee            mba     hyd
+         4 preethi              mba     blr
+SQL> desc student2511;
+ Name                                      Null?    Type
+ ----------------------------------------- -------- ----------------------------
+ ROLLNO                                             NUMBER(5)
+ NAME                                               VARCHAR2(20)
+ COURSE                                             VARCHAR2(7)
+ LOCATION                                           VARCHAR2(20)
+
+ insert into student2511 values(1,'Jeevana','mca','plmr');
+
+ insert into student2511 values(2,'Mithra','mca','plmr')
+
+ insert into student2511 values(3,'Chinmayee','mba','hyd');
+
+ insert into student2511 values(4,'preethi','mba','blr');
+
+SQL> update student2511
+  2  set name='vennela' where rollno=1;
+
+
+SQL> update student2511 set email='abc@gmail.com';
+
+5 rows updated.
+
+SET SERVEROUTPUT ON;
+Create or Replace Function factiorial(num IN NUMBER)
+  Return number IS
+    result number:=1;
+ BEGIN
+   IF num=0 OR num=1 THEN
+    RETURN 1;--factorial of 0 and 1 is 1
+ END IF;
+   FOR i IN 2..num LOOP
+      result:=result*i;
+   END LOOP;
+     RETURN result;
+ END Factorial;
+    /
+    DECLARE 
+        input_number NUMBER:=5;
+        result_factorial NUMBER;
+    BEGIN
+     result_factorial:=factorial(input_number);
+     DBMS_OUTPUT.PUT_LINE('Factorial of'||input_number||'is:'||result_factorial);
+     END;
+     /
+
+
+10-11-2025:.........................
+
+
+STEP 1
+
+CREATE TABLE COMMISSION
+(
+ACNO VARCHAR2(9),
+NAME VARCHAR2(15),
+BASIC NUMBER,
+COMM NUMBER
+);
+
+STEP 2
+
+INSERT INTO COMMISSION(ACNO,NAME,BASIC)VALUES('&ACNO','&NAME',&BASIC);
+
+STEP 3
+
+SELECT * FROM COMMISSION;
+
+
+DECLARE
+      CURSOR C IS SELECT * FROM COMMISSION;
+      a COMMISSION%ROWTYPE;
+BEGIN
+     OPEN C;
+   LOOP
+        FETCH C INTO a;
+      EXIT WHEN C%NOTFOUND;
+      IF a.BASIC>=9000 THEN
+                   a.COMM:=a.BASIC*0.2;
+      ELSIF a.BASIC>10000 AND a.BASIC<40000 THEN
+                  a.COMM:=a.BASIC*0.1;
+      ELSE
+                 a.COMM:=a.BASIC*0.05;
+      END IF;
+      UPDATE COMMISSION SET COMM=a.COMM WHERE ACNO=a.ACNO;
+    END LOOP;
+        CLOSE C;
+ END;
+/
+
+
+
+
+EXAMPLE 2.......
+
+CREATE TABLE EAMCET11(
+   REGNO NUMBER PRIMARY KEY,
+   NAME VARCHAR2(15),
+   MATHS NUMBER,
+   PHY NUMBER,
+   CHEM NUMBER,
+   TOTAL NUMBER,
+   RANK NUMBER
+);
+
+
+INSERT INTO EAMCET11 (REGNO,NAME,MATHS,PHY,CHEM)VALUES(&REGNO,'&NAME',&MATHS,&PHY,&CHEM);
+
+
+declare
+           cursor c1 is select * from eamcet11;
+           cursor c2 is select total from eamcet11 order by total desc;
+           tot eamcet11.total%type;
+           r eamcet11.rank%type;
+           n number;
+begin
+         for i in c1 loop
+                     update eamcet11 set total=(maths+phy+chem);
+          end loop;
+          n:=1;
+          for i in c2 loop
+                       update eamcet11 set rank=n where total=i.total;
+                       n:=n+1;
+          end loop;
+  end;
+
+
+
+palindrome....
+
+Declare
+n number(9):='&n';
+d number(9);
+r number(9):=0;
+m number(9);
+Begin
+m:=n;
+while(n>0)
+loop
+d:=mod(n,10);
+r:=(r*10)+d;
+n:=floor(n/10);
+end loop;
+if(m=r)then
+dbms_output.put_line('palindrome');
+else
+dbms_output.put_line('not palindrom');
+end if;
+end;
+.....................................
+
+swaping
+
+
+declare
+    a number:='&a';
+    b number:='&b';
+begin
+    dbms_output.put_line('before swapping a='||a||'b='||b);
+    a:=a+b;
+    b:=a-b;
+    a:=a-b;
+    dbms_output.put_line('after swapping a='||a||'b='||b);
+end;
+swapimg2...........
+
+set serveroutput on;
+DECLARE
+  a number:=10;
+  b number:=20;
+BEGIN
+  temp:=a;
+     a:=b;
+     b:=temp;
+dbms_output.put_line('a='||a);
+dbms_output.put_line('b='||b);
+END;
+
+
+
+
+
+

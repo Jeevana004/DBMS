@@ -1,0 +1,52 @@
+CREATE TABLE student2511(
+student_id INT PRIMARY KEY,
+name VARCHAR(50),
+department VARCHAR(20),
+MARKS INT
+);
+
+
+
+INSERT INTO student2511(student_id,name,department,marks)VALUES(1,'madhu','mca',85);
+INSERT INTO student2511(student_id,name,department,marks)VALUES(2,'kusuma','mca',95);
+INSERT INTO student2511(student_id,name,department,marks)VALUES(3,'vijay','mca',75);
+
+alter table student2511 add grade varchar(2);
+
+
+create or replace trigger set_student_grade11
+before insert or update on student2511
+for each row
+begin
+  if:new.marks>=90 then
+    :new.grade:='A';
+  elsif:new.marks>=80 then
+      :new.grade:='B';
+  elsif:new.marks>=70 then
+      :new.grade:='c';
+  else
+     :new.grade:='D';
+  end if;
+end;
+
+update student2511 set marks=72 where student_id=1;
+
+select student_id,name,marks,grade from student2511 where student_id=1;
+
+select * from student2511;
+
+create view stu11 as select name,marks from student2511;
+
+select * from stu11;
+
+create view highscore as
+select student_id,name,department,marks,grade
+from student2511
+where marks>=90;
+
+create index istud on student2511(name);
+
+
+
+
+
